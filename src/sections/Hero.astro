@@ -44,6 +44,11 @@ const t = (key: string) => getTranslation(lang, key);
           {t('hero.description')}
         </p>
 
+        <!-- Current work -->
+        <p class="text-xs text-neutral-500 leading-relaxed max-w-xs sm:max-w-sm">
+          {t('hero.currentWork')}
+        </p>
+
         <!-- CTA Buttons -->
         <div class="flex flex-row gap-2 sm:gap-3 pt-2 sm:pt-3">
           <Button href={lang === "en" ? "/en#contact" : "/#contact"} variant="primary" class="glow-accent text-xs sm:text-sm px-3 py-2 sm:px-4 sm:py-2">

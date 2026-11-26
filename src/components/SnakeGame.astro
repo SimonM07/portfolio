@@ -17,7 +17,13 @@
       <div class="text-white">Score: <span id="snake-score" class="text-yellow-400 font-bold">0</span></div>
       <div class="text-white">High Score: <span id="snake-highscore" class="text-cyan-400 font-bold">0</span></div>
     </div>
-    
+
+    <div class="mb-4">
+      <div class="text-center text-neutral-400 text-sm">
+        Use arrow keys or WASD to move
+      </div>
+    </div>
+
     <canvas id="snake-canvas" class="w-full bg-black rounded-lg border border-neutral-700" width="400" height="400"></canvas>
   </div>
 </div>
@@ -45,12 +51,18 @@
     } | null = null;
 
     function initSnakeGame() {
-      const container = document.getElementById('snake-game-container');
-      const canvas = document.getElementById('snake-canvas') as HTMLCanvasElement;
-      const ctx = canvas?.getContext('2d');
-      const closeBtn = document.getElementById('close-snake');
-      
-      if (!container || !canvas || !ctx) return;
+      try {
+        const container = document.getElementById('snake-game-container');
+        const canvas = document.getElementById('snake-canvas') as HTMLCanvasElement;
+        const ctx = canvas?.getContext('2d');
+        const closeBtn = document.getElementById('close-snake');
+        
+        if (!container || !canvas || !ctx) {
+          console.error('SnakeGame: Missing required elements');
+          return;
+        }
+
+        console.log('SnakeGame: Initializing game');
 
       // Load high score
       const savedHighScore = localStorage.getItem('snakeHighScore');
@@ -310,18 +322,29 @@
       placeFood();
       lastTime = performance.now();
       gameLoop(lastTime);
+      console.log('SnakeGame: Game started');
+      } catch (error) {
+        console.error('SnakeGame: Error initializing game:', error);
+      }
     }
 
     // Initialize game
-    initSnakeGame();
+    try {
+      initSnakeGame();
+    } catch (error) {
+      console.error('SnakeGame: Failed to initialize:', error);
+    }
 
     // Expose function to open game
     (window as any).openSnakeGame = () => {
+      console.log('openSnakeGame called');
       const container = document.getElementById('snake-game-container');
       if (container) {
         container.classList.remove('hidden');
         container.classList.add('flex', 'items-center', 'justify-center');
       }
     };
+    
+    console.log('SnakeGame script loaded');
   });
 </script>
