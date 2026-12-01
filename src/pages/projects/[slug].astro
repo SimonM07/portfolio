@@ -24,6 +24,7 @@ interface Project {
   details?: string;
   technologies?: string[];
   gallery?: string[];
+  additionalVideos?: Array<{ title: string; url: string; poster?: string }>;
 }
 
 const { project } = Astro.props as { project: Project };
@@ -41,6 +42,8 @@ const details = project.details ?? t('projectDetail.defaultDetails');
 const technologies = project.technologies ?? [];
 const gallery = project.gallery ?? [];
 const fullImageUrl = project.image.startsWith('http') ? project.image : `${siteUrl}${project.image}`;
+const verticalProjects = ['zaznamy-video-1'];
+const isVertical = verticalProjects.includes(project.slug);
 
 // Structured data for CreativeWork
 const structuredData = {
@@ -85,18 +88,16 @@ const structuredData = {
           <span>•</span>
           <span>{project.year}</span>
         </div>
-        <p class="text-xl text-neutral-300 max-w-3xl">
-          {description}
-        </p>
       </div>
 
       <!-- Video or Poster -->
-      <div class="mb-16 max-w-4xl">
+      <div class="mb-16">
         {project.video ? (
           <VideoPlayer
             src={project.video}
             poster={project.image}
             title={project.title}
+            isVertical={isVertical}
           />
         ) : (
           <img
@@ -106,6 +107,39 @@ const structuredData = {
           />
         )}
       </div>
+
+      <!-- Description -->
+      <div class="mb-16">
+        <p class="text-xl text-neutral-300 max-w-3xl">
+          {description}
+        </p>
+      </div>
+
+      <!-- Additional Videos -->
+      {project.additionalVideos && project.additionalVideos.length > 0 && (
+        <div class="mb-16">
+          <h2 class="heading-font text-3xl font-bold mb-6">More Videos</h2>
+          <div class="grid gap-8 sm:grid-cols-2 justify-items-center">
+            {project.additionalVideos.map((video) => (
+              <div class="rounded-2xl border border-neutral-800 bg-neutral-950 p-6 w-full max-w-sm">
+                <h3 class="heading-font text-xl font-bold mb-4">{video.title}</h3>
+                {video.url ? (
+                  <VideoPlayer
+                    src={video.url}
+                    poster={video.poster || project.image}
+                    title={video.title}
+                    isVertical={isVertical}
+                  />
+                ) : (
+                  <div class="aspect-video bg-neutral-900 rounded-xl flex items-center justify-center text-neutral-500">
+                    Coming soon...
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       <!-- Details -->
       <div class="grid gap-12 lg:grid-cols-3 mb-16">

@@ -3,18 +3,19 @@ interface Props {
   src: string;
   poster?: string;
   title?: string;
+  isVertical?: boolean;
 }
 
-const { src, poster, title } = Astro.props;
+const { src, poster, title, isVertical = false } = Astro.props;
 ---
 
-<div class="relative rounded-2xl bg-black shadow-2xl overflow-hidden">
+<div class={`relative rounded-2xl bg-black shadow-2xl overflow-hidden ${isVertical ? 'max-w-sm mx-auto' : ''}`}>
   <div id="video-progress" class="absolute top-0 left-0 h-1 bg-yellow-400 w-0 z-10 transition-all duration-300"></div>
   <video
     controls
     preload="metadata"
     poster={poster}
-    class="w-full aspect-video object-cover object-center bg-black"
+    class="w-full h-auto object-contain object-center bg-black"
     title={title}
     playsinline
   >

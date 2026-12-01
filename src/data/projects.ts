@@ -1,5 +1,20 @@
 export const projects = [
   {
+    slug: "zaznamy-video-1",
+    title: "Zaznamy Video 1",
+    category: "Commercial",
+    year: 2026,
+    image: "/images/projects/zaznamy-poster.webp",
+    video: "https://videos.simonmeszaros.sk/Zaznamy 1.mp4",
+    description: "Commercial video production for Zaznamy.app - PPC advertising campaign",
+    details: "Series of marketing videos showcasing Zaznamy.app features and benefits. Part of ongoing Facebook PPC advertising campaign. This is a selection from many videos created for the client - additional videos will be added as they are completed.",
+    technologies: ["Premiere Pro", "After Effects", "Motion Graphics", "Gimbal", "AI"],
+    isNew: true,
+    additionalVideos: [
+      { title: "Zaznamy Video 2", url: "https://videos.simonmeszaros.sk/Zaznamy 2.mp4", poster: "/images/projects/zaznamy-2-poster.webp" },
+    ],
+  },
+  {
     slug: "kia-brick-by-brick",
     title: "Kia Brick by Brick",
     category: "Edit",

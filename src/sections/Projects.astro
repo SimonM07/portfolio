@@ -49,11 +49,17 @@ const t = (key: string) => getTranslation(lang, key);
       ))}
     </div>
 
-    <div class="grid gap-6 sm:gap-8 lg:grid-cols-2 mt-8 sm:mt-12 lg:mt-16" id="projects-grid">
+    <div class="grid gap-6 sm:gap-8 lg:grid-cols-2 mt-8 sm:mt-12 lg:mt-16 max-w-6xl mx-auto" id="projects-grid">
 
       {projects
         .slice()
-        .sort((a, b) => b.year - a.year)
+        .sort((a, b) => {
+          // Zaznamy always first
+          if (a.slug === 'zaznamy-video-1') return -1;
+          if (b.slug === 'zaznamy-video-1') return 1;
+          // Then sort by year
+          return b.year - a.year;
+        })
         .map((project, index) => (
           <div 
             class={`scroll-reveal-${index % 2 === 0 ? 'left' : 'right'} project-item`} 
@@ -67,7 +73,7 @@ const t = (key: string) => getTranslation(lang, key);
               image={project.image}
               video={project.video}
               slug={project.slug}
-              isNew={index < 4}
+              isNew={project.isNew || false}
             />
           </div>
       ))}

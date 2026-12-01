@@ -10,6 +10,10 @@ interface Props {
 }
 
 const { title, category, year, image, video, slug, isNew = false } = Astro.props
+
+// Detect if project is vertical (9:16) based on slug
+const verticalProjects = ['zaznamy-video-1']
+const isVertical = verticalProjects.includes(slug)
 ---
 
 <a href={`/projects/${slug}`} class="group block" data-project-slug={`/projects/${slug}`}>
